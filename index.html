@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Burger Team — Осел. Бургер. Победа.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --card-bg: rgba(18, 16, 17, 0.85);
+      --red: #e6192e;
+      --gold: #f5a623;
+      --text: #f5f5f5;
+      --muted: #b0a8a8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(230, 25, 46, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(245, 166, 35, 0.22), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(230, 25, 46, 0.22), transparent 50%),
+        radial-gradient(circle at 80% 90%, rgba(245, 166, 35, 0.16), transparent 40%),
+        var(--bg);
+      filter: blur(28px);
+      transform: scale(1.08);
+    }
+
+    .pattern-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.12;
+      background-image:
+        linear-gradient(135deg, rgba(245, 166, 35, 0.35) 1px, transparent 1px),
+        linear-gradient(225deg, rgba(230, 25, 46, 0.35) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at center, black 40%, transparent 95%);
+      pointer-events: none;
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .logo-wrap {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      padding: 8px;
+      background: linear-gradient(135deg, var(--red), var(--gold));
+      box-shadow: 0 0 40px rgba(230, 25, 46, 0.45), 0 0 80px rgba(245, 166, 35, 0.2);
+      animation: pulseGlow 3.5s ease-in-out infinite;
+      margin-bottom: 28px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      background: #0b0b0c;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 35px rgba(230, 25, 46, 0.45), 0 0 70px rgba(245, 166, 35, 0.18);
+      }
+      50% {
+        box-shadow: 0 0 55px rgba(230, 25, 46, 0.7), 0 0 95px rgba(245, 166, 35, 0.35);
+      }
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4.4rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #fff 0%, var(--gold) 50%, var(--red) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .slogan {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 36px;
+      text-shadow: 0 0 18px rgba(245, 166, 35, 0.4);
+    }
+
+    .cta-btn {
+      display: inline-block;
+      padding: 15px 34px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #0b0b0c;
+      background: linear-gradient(135deg, var(--gold), #ffcf66);
+      border-radius: 999px;
+      box-shadow: 0 0 25px rgba(245, 166, 35, 0.4);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 38px rgba(230, 25, 46, 0.55), 0 0 20px rgba(245, 166, 35, 0.65);
+    }
+
+    .roster {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 60px 20px 90px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 48px;
+    }
+
+    .section-title span {
+      color: var(--red);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 960px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid rgba(245, 166, 35, 0.28);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: 0 0 28px rgba(230, 25, 46, 0.45), 0 0 14px rgba(245, 166, 35, 0.4);
+    }
+
+    .avatar-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #141112;
+      overflow: hidden;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .avatar-box img {
+      transform: scale(1.05);
+    }
+
+    .avatar-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(18, 16, 17, 0.95) 0%, transparent 55%);
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      background: rgba(11, 11, 12, 0.85);
+      border: 1px solid var(--red);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .nick {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .bio {
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: var(--muted);
+      margin-bottom: 18px;
+      min-height: 40px;
+    }
+
+    .stats {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #ddd;
+    }
+
+    .bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--red), var(--gold));
+    }
+
+    .socials {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .social-btn {
+      flex: 1;
+      min-width: 100px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 10px;
+      color: #fff;
+      background: rgba(230, 25, 46, 0.16);
+      border: 1px solid rgba(230, 25, 46, 0.5);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .social-btn.tg {
+      background: rgba(245, 166, 35, 0.14);
+      border-color: rgba(245, 166, 35, 0.55);
+      color: var(--gold);
+    }
+
+    .social-btn:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .social-btn.tg:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0b0b0c;
+    }
+
+    footer {
+      border-top: 1px solid rgba(245, 166, 35, 0.2);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .clicker-btn {
+      cursor: pointer;
+      user-select: none;
+      border: 1px solid rgba(245, 166, 35, 0.5);
+      background: rgba(245, 166, 35, 0.12);
+      color: var(--gold);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      transition: transform 0.12s ease, box-shadow 0.2s ease;
+    }
+
+    .clicker-btn:hover {
+      box-shadow: 0 0 18px rgba(245, 166, 35, 0.4);
+    }
+
+    .clicker-btn:active {
+      transform: scale(0.92);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer"></div>
+  <div class="pattern-layer"></div>
+
+  <header class="hero">
+    <div class="logo-wrap">
+      <img src="logo.png" alt="Burger Team Logo" />
+    </div>
+    <h1>Burger Team</h1>
+    <p class="slogan">Осел • Бургер • Победа</p>
+    <a href="#roster" class="cta-btn">Смотреть состав</a>
+  </header>
+
+  <main class="roster" id="roster">
+    <h2 class="section-title">Наш <span>состав</span></h2>
+    <div class="grid">
+
+      <article class="card">
+        <div class="avatar-box">
+          <span class="badge">POS 4 / 6 • ВОДОНОС</span>
+          <img src="doggo.jpg" alt="Doggo_master" />
+        </div>
+        <div class="card-body">
+          <h3 class="nick">Doggo_master</h3>
+          <p class="bio">Главный Васёк 6 позиции, любитель Фуриона.</p>
+          <div class="stats">
+            <div class="stat-row">
+              <div class="stat-label"><span>Любовь к Фуриону</span><span>95%</span></div>
+              <div class="bar"><div class="bar-fill" style="width: 95%;"></div></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span>Доставка воды</span><span>100%</span></div>
+              <div class="bar"><div class="bar-fill" style="width: 100%;"></div></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span>Тильт</span><span>40%</span></div>
+              <div class="bar"><div class="bar-fill" style="width: 40%;"></div></div>
+            </div>
+          </div>
+          <div class="socials">
+            <a class="social-btn" href="https://www.tiktok.com/@doggomaster3" target="_blank" rel="noopener">TikTok</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="avatar-box">
+          <span class="badge">POS 2 • МИДЕР</span>
+          <img src="kocheryzhka.jpg" alt="Kocheryzhka" />
+        </div>
+        <div class="card-body">
+          <h3 class="nick">Kocheryzhka</h3>
+          <p class="bio">Крутится и крутится на своём Дяде Фёдоре.</p>
+          <div class="stats">
+            <div class="stat-row">
+              <div class="stat-label"><span>Скилл на миду</span><span>85%</span></div>
+              <div class="bar"><div class="bar-fill" style="width: 85%;"></div></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span>Вращение на Дяде Фёдоре</span><span>100%</span></div>
+              <div class="bar"><div class="bar-fill" style="width: 100%;"></div></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span>Стабильность</span><span>60%</span></div>
+              <div class="bar"><div class="bar-fill" style="width: 60%;"></div></div>
+            </div>
+          </div>
+          <div class="socials">
+            <a class="social-btn" href="https://www.tiktok.com/@w0nder_ful92" target="_blank" rel="noopener">TikTok</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="avatar-box">
+          <span class="badge">COACH • ТРЕНЕР</span>
+          <img src="ink.jpg" alt="ИНК" />
+        </div>
+        <div class="card-body">
+          <h3 class="nick">ИНК</h3>
+          <p class="bio">Толстый любитель биг маков и бургеров — его размеры не помещаются во вселенной.</p>
+          <div class="stats">
+            <div class="stat-row">
+              <div class="stat-label"><span>Любовь к бургерам</span><span>100%</span></div>
+              <div class="bar"><div class="bar-fill" style="width: 100%;"></div></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span>Тактический гений</span><span>75%</span></div>
+              <div class="bar"><div class="bar-fill" style="width: 75%;"></div></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span>Вместимость</span><span>100%</span></div>
+              <div class="bar"><div class="bar-fill" style="width: 100%;"></div></div>
+            </div>
+          </div>
+          <div class="socials">
+            <a class="social-btn" href="https://www.tiktok.com/@inkreal4" target="_blank" rel="noopener">TikTok</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="avatar-box">
+          <span class="badge">POS 1 • КЕРРИ</span>
+          <img src="sovest.jpg" alt="sovest_tim" />
+        </div>
+        <div class="card-body">
+          <h3 class="nick">sovest_tim</h3>
+          <p class="bio">Керри команды, готовый тащить катку за любимого отчима.</p>
+          <div class="stats">
+            <div class="stat-row">
+              <div class="stat-label"><span>Фарм крипов</span><span>90%</span></div>
+              <div class="bar"><div class="bar-fill" style="width: 90%;"></div></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span>Шанс затащить</span><span>80%</span></div>
+              <div class="bar"><div class="bar-fill" style="width: 80%;"></div></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span>Любовь к отчиму</span><span>100%</span></div>
+              <div class="bar"><div class="bar-fill" style="width: 100%;"></div></div>
+            </div>
+          </div>
+          <div class="socials">
+            <a class="social-btn" href="https://www.tiktok.com/@sovest_tim" target="_blank" rel="noopener">TikTok</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="avatar-box">
+          <span class="badge">POS 3 • ОФФЛЕЙН</span>
+          <img src="dubbravo.jpg" alt="Dubbravo" />
+        </div>
+        <div class="card-body">
+          <h3 class="nick">Dubbravo</h3>
+          <p class="bio">Ларгофил.</p>
+          <div class="stats">
+            <div class="stat-row">
+              <div class="stat-label"><span>Ларгофилия</span><span>100%</span></div>
+              <div class="bar"><div class="bar-fill" style="width: 100%;"></div></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span>Стойкость на линии</span><span>85%</span></div>
+              <div class="bar"><div class="bar-fill" style="width: 85%;"></div></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span>Тильт</span><span>35%</span></div>
+              <div class="bar"><div class="bar-fill" style="width: 35%;"></div></div>
+            </div>
+          </div>
+          <div class="socials">
+            <a class="social-btn tg" href="https://t.me/dubbravo_dub" target="_blank" rel="noopener">Telegram</a>
+            <a class="social-btn" href="https://www.tiktok.com/@dubbrav" target="_blank" rel="noopener">TikTok</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="avatar-box">
+          <span class="badge">PLAYER • ЖЕНЩИНА</span>
+          <img src="nikettty4.jpg" alt="nikettty4" />
+        </div>
+        <div class="card-body">
+          <h3 class="nick">nikettty4</h3>
+          <p class="bio">Просто необучаемый игрок, а главное — женщина.</p>
+          <div class="stats">
+            <div class="stat-row">
+              <div class="stat-label"><span>Необучаемость</span><span>98%</span></div>
+              <div class="bar"><div class="bar-fill" style="width: 98%;"></div></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span>Вайб</span><span>100%</span></div>
+              <div class="bar"><div class="bar-fill" style="width: 100%;"></div></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span>Терпение тимейтов</span><span>50%</span></div>
+              <div class="bar"><div class="bar-fill" style="width: 50%;"></div></div>
+            </div>
+          </div>
+          <div class="socials">
+            <a class="social-btn tg" href="https://t.me/nikettty4" target="_blank" rel="noopener">Telegram</a>
+            <a class="social-btn" href="https://www.tiktok.com/@i_ebashy_caxar" target="_blank" rel="noopener">TikTok</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer>
+    <button class="clicker-btn" id="burgerBtn">🍔 Съедено бургеров: <span id="burgerCount">0</span></button>
+    <p>© Burger Team — Осел. Бургер. Победа.</p>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('burgerBtn');
+    const countEl = document.getElementById('burgerCount');
+    let count = 0;
+
+    btn.addEventListener('click', () => {
+      count += 1;
+      countEl.textContent = count;
+    });
+  </script>
+</body>
+</html>
